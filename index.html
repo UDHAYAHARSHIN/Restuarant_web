@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MCET Restaurant</title>
+  <meta name="description" content="MCET Restaurant - tasty meals, great prices, friendly service." />
+  <style>
+    /* ----- Reset & helpers ----- */
+    :root{
+      --accent:#d35400;
+      --muted:#6b7280;
+      --bg:#fafafa;
+      --card:#ffffff;
+      --radius:14px;
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:var(--bg);color:#111}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+
+    /* ----- Layout ----- */
+    header{background:linear-gradient(90deg,#111827 0%, rgba(0,0,0,0.6) 100%);color:#fff;padding:18px 6%;position:sticky;top:0;z-index:50}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:700}
+    .brand .logo{width:44px;height:44px;border-radius:8px;background:var(--accent);display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px}
+    nav ul{display:flex;gap:14px;list-style:none;margin:0;padding:0}
+    nav a{padding:8px 10px;border-radius:8px;display:inline-block}
+    nav a:hover{background:rgba(255,255,255,0.06)}
+
+    .hero{padding:56px 6%;display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center}
+    .hero h1{font-size:40px;margin:0 0 8px}
+    .hero p{margin:0 0 16px;color:var(--muted)}
+    .cta{display:inline-block;background:var(--accent);color:#fff;padding:10px 16px;border-radius:10px}
+
+    /* ----- Cards and menu ----- */
+    .container{padding:28px 6% 80px}
+    .section-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+    .card{background:var(--card);border-radius:var(--radius);box-shadow:0 6px 18px rgba(15,23,42,0.06);overflow:hidden}
+    .card .media{height:160px;overflow:hidden}
+    .card .content{padding:14px}
+    .dish-name{font-weight:600;margin:0 0 6px}
+    .dish-desc{font-size:14px;color:var(--muted);margin:0 0 12px}
+    .price-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+    .price{font-weight:700}
+    .btn{background:var(--accent);border:none;color:#fff;padding:8px 12px;border-radius:10px;cursor:pointer}
+
+    /* ----- Reviews ----- */
+    .reviews{display:grid;grid-template-columns:1fr 320px;gap:18px}
+    .review-card{padding:14px}
+    .stars{color:#f59e0b}
+
+    /* ----- Contact ----- */
+    form{display:grid;gap:10px}
+    input,textarea{padding:10px;border-radius:8px;border:1px solid #e6e7ea}
+    button[type=submit]{background:#111827;color:#fff;padding:10px;border-radius:10px;border:none}
+
+    /* ----- Footer ----- */
+    footer{background:#0b1220;color:#d1d5db;padding:30px 6%;margin-top:40px;border-top:1px solid rgba(255,255,255,0.03)}
+
+    /* ----- Responsive ----- */
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr}
+      header{padding:12px}
+      .reviews{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <div class="brand">
+        <div class="logo">MR</div>
+        <div>
+          <div style="font-size:16px">MCET Restaurant</div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.7)">Good food • Great company</div>
+        </div>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="#about">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <h1>Welcome to MCET Restaurant</h1>
+        <p>Fresh, homemade dishes inspired by local flavours. Explore the menu below — every dish has a photo, price and customer review.</p>
+        <a class="cta" href="#menu">See Our Menu</a>
+        <div style="margin-top:18px;color:var(--muted)">
+          <strong>Hours:</strong> Mon–Sun: 10:00 AM – 10:00 PM • <strong>Phone:</strong> +91 9876543210
+        </div>
+      </div>
+      <div style="background:#fff;border-radius:14px;padding:16px;box-shadow:0 8px 24px rgba(15,23,42,0.06)">
+        <img src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?q=80&w=900&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Delicious meal" style="border-radius:10px">
+        <div style="margin-top:12px">
+          <strong>Order takeaway • Dine-in available</strong>
+          <p style="margin:6px 0 0;color:var(--muted);font-size:14px">Call us or use the contact form to reserve a table.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- MENU -->
+    <section id="menu" class="container">
+      <div class="section-title">
+        <h2>Our Menu</h2>
+        <div style="color:var(--muted)">Tap any dish for a larger photo and full description.</div>
+      </div>
+
+      <div class="grid" id="menuGrid">
+        <!-- Dish 1 -->
+        <article class="card" tabindex="0">
+          <div class="media"><img src="https://images.unsplash.com/photo-1604908177522-1a1b9a4f7d2a?q=80&w=900&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Paneer Butter Masala"></div>
+          <div class="content">
+            <h3 class="dish-name">Paneer Butter Masala</h3>
+            <p class="dish-desc">Creamy tomato gravy with soft paneer cubes, served with naan or rice.</p>
+            <div class="price-row">
+              <div class="price">₹179</div>
+              <button class="btn" onclick="openModal(this)">View</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Dish 2 -->
+        <article class="card" tabindex="0">
+          <div class="media"><img src="https://images.unsplash.com/photo-1605475126547-7b5cf0b9bb3f?q=80&w=900&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Masala Dosa"></div>
+          <div class="content">
+            <h3 class="dish-name">Crispy Masala Dosa</h3>
+            <p class="dish-desc">Golden dosa with spiced potato filling and chutneys.</p>
+            <div class="price-row">
+              <div class="price">₹129</div>
+              <button class="btn" onclick="openModal(this)">View</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Dish 3 -->
+        <article class="card" tabindex="0">
+          <div class="media"><img src="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=900&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Thali"></div>
+          <div class="content">
+            <h3 class="dish-name">Thali (Veg)</h3>
+            <p class="dish-desc">A wholesome veg thali with seasonal sabzi, dal, rice and roti.</p>
+            <div class="price-row">
+              <div class="price">₹199</div>
+              <button class="btn" onclick="openModal(this)">View</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Dish 4 -->
+        <article class="card" tabindex="0">
+          <div class="media"><img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=900&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Grilled Sandwich"></div>
+          <div class="content">
+            <h3 class="dish-name">Grilled Sandwich</h3>
+            <p class="dish-desc">Toasted sandwich stuffed with cheese, veggies and special sauce.</p>
+            <div class="price-row">
+              <div class="price">₹99</div>
+              <button class="btn" onclick="openModal(this)">View</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Dish 5 -->
+        <article class="card" tabindex="0">
+          <div class="media"><img src="https://images.unsplash.com/photo-1512058564366-c9e3b5b3b5f5?q=80&w=900&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Gulab Jamun"></div>
+          <div class="content">
+            <h3 class="dish-name">Gulab Jamun (2 pcs)</h3>
+            <p class="dish-desc">Soft milk-based dumplings soaked in saffron syrup.</p>
+            <div class="price-row">
+              <div class="price">₹79</div>
+              <button class="btn" onclick="openModal(this)">View</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Dish 6 -->
+        <article class="card" tabindex="0">
+          <div class="media"><img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=900&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Veg Biryani"></div>
+          <div class="content">
+            <h3 class="dish-name">Veg Biryani</h3>
+            <p class="dish-desc">Fragrant basmati rice cooked with vegetables and spices.</p>
+            <div class="price-row">
+              <div class="price">₹189</div>
+              <button class="btn" onclick="openModal(this)">View</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section id="reviews" class="container">
+      <div class="section-title"><h2>Customer Reviews</h2><div style="color:var(--muted)">What our guests say</div></div>
+      <div class="reviews">
+        <div>
+          <div class="card review-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+              <strong>Harshini</strong>
+              <div class="stars">★★★★★</div>
+            </div>
+            <p style="margin:0;color:var(--muted)">"Delicious food and friendly staff. The thali felt homemade. Highly recommend!"</p>
+          </div>
+
+          <div class="card review-card" style="margin-top:12px">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+              <strong>Hari</strong>
+              <div class="stars">★★★★☆</div>
+            </div>
+            <p style="margin:0;color:var(--muted)">"Great dosa and quick service. Would come again for desserts."</p>
+          </div>
+        </div>
+
+        <aside class="card" style="padding:14px">
+          <h4>Average rating</h4>
+          <div style="font-size:28px;font-weight:700;margin:6px 0">4.6 <span style="font-size:14px;color:var(--muted)">/ 5</span></div>
+          <p style="margin:0;color:var(--muted)">Based on 128 reviews</p>
+
+          <div style="margin-top:14px">
+            <strong>Leave a review</strong>
+            <form onsubmit="submitReview(event)">
+              <input type="text" id="revName" placeholder="Your name" required />
+              <input type="number" id="revRating" placeholder="Rating (1-5)" min="1" max="5" required />
+              <textarea id="revText" placeholder="Write your review" rows="3" required></textarea>
+              <button type="submit" class="btn" style="width:100%;margin-top:6px">Submit</button>
+            </form>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- CONTACT / ABOUT -->
+    <section id="contact" class="container">
+      <div class="section-title"><h2>Contact & Location</h2><div style="color:var(--muted)">Get in touch or find us</div></div>
+      <div style="display:grid;grid-template-columns:1fr 420px;gap:18px">
+        <div class="card" style="padding:18px">
+          <h3>Contact Us</h3>
+          <p style="color:var(--muted)"><strong>Phone:</strong> +91 98765 43210<br><strong>Email:</strong> hello@mcetrestaurant.example</p>
+          <h4 style="margin-top:10px">Send a message</h4>
+          <form id="contactForm" onsubmit="submitContact(event)">
+            <input type="text" id="name" placeholder="Your name" required />
+            <input type="email" id="email" placeholder="Email" required />
+            <textarea id="message" rows="5" placeholder="Message" required></textarea>
+            <button type="submit">Send message</button>
+          </form>
+        </div>
+
+        <aside>
+          <div class="card" style="overflow:hidden">
+            <div style="padding:14px">
+              <h4>Address</h4>
+              <p style="margin:6px 0;color:var(--muted)">MCET Campus,pollachi — 642003</p>
+              <p style="margin:6px 0;color:var(--muted)"><strong>Opening Hours</strong><br>Mon–Sun: 10:00 AM – 10:00 PM</p>
+            </div>
+            <div style="height:220px;background:#eee">
+              <!-- Placeholder map iframe (replace src with your Google Maps embed link) -->
+              
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div style="display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center">
+      <div>
+        <strong>MCET Restaurant</strong>
+        <div style="color:var(--muted);font-size:14px;margin-top:6px">©️ MCET Restaurant — All rights reserved</div>
+      </div>
+      <div style="color:var(--muted);font-size:14px">Follow us: Instagram • Facebook • X</div>
+    </div>
